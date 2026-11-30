@@ -24,7 +24,7 @@ Release APK: _coming soon (GitHub Releases)_
 | Push notifications | Firebase Cloud Messaging |
 | File storage | Firebase Cloud Storage (backend-controlled) |
 
-Exact versions will be listed here once the projects are scaffolded.
+Scaffolded with Flutter 3.50.1 / Dart 3.14.0, NestJS 12 (Node.js 26 LTS), Next.js 16 / React 19.
 
 ## Repository structure
 
@@ -37,7 +37,40 @@ Exact versions will be listed here once the projects are scaffolded.
 
 ## Getting started
 
-_Setup instructions (prerequisites, environment variables, Firebase config, running locally, running tests) will be added as each project is created._
+### Prerequisites
+
+- Flutter 3.50.x (stable) with the Android SDK; Xcode on macOS for iOS builds
+- Node.js 26 LTS and npm
+- Git
+
+### Run locally
+
+```bash
+git clone https://github.com/Atanu-dewanjee/SkillShare.git
+cd SkillShare
+
+# Mobile app
+cd mobile && flutter pub get && flutter run
+
+# Backend API (http://localhost:3000)
+cd backend && npm install && npm run start:dev
+
+# Admin portal (http://localhost:3000 — use another port if the backend is running, e.g. npm run dev -- -p 3001)
+cd admin && npm install && npm run dev
+```
+
+Environment variables, database and Firebase setup will be documented as those parts are added.
+
+### Run tests
+
+```bash
+cd mobile && flutter test        # mobile unit + widget tests
+cd backend && npm test           # backend unit tests
+cd backend && npm run test:e2e   # backend end-to-end tests
+cd admin && npm run lint         # admin lint
+```
+
+CI runs all of these on every pull request to `dev` and `main`.
 
 ## Features
 
